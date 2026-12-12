@@ -94,6 +94,10 @@
     "wait-on": "^9.5.1",
     "yaml": "^2.9.1"
   },
+  "overrides": {
+    "tar": "^8.0.2",
+    "node-gyp": "^13.2.0"
+  },
   "build": {
     "appId": "com.graphcore.app",
     "productName": "Graph Core",
