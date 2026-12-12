@@ -15,6 +15,7 @@ All notable changes to Graph Core are documented here. The format follows [Keep 
 ### Security
 
 - Dependencies are updated past the advisories `npm audit` reported at high severity or above, in `axios`, `joi`, `undici`, `braces`, `http-cache-semantics` and `shell-quote`. All of them are build and test tooling except the diagram library's bundled formula renderer. The updates include new major versions of the diagram library (mermaid 12), the test runner (vitest 5) and the dead-code tool (knip 6).
+- The packaging tools' `tar` is forced to version 8 and `cross-spawn` updated to 7.1.2, past advisories at high and critical severity ([development guide](docs/contributing/development.md#forced-versions)). Both are build tooling and are not shipped in the app. electron-builder 26 asks for `tar` 7, which has no fix, so `tar` 8 is set with an npm override, together with node-gyp 13, which is written for it.
 
 ### Changed
 

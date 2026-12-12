@@ -321,6 +321,17 @@ Currently held back:
 
 Minor and patch updates continue to flow for a held-back package; only the major is ignored. `src/__tests__/dependabotIgnores.test.js` gates this: it fails if the hold is dropped, if it widens to catch minors and patches, or if a held-back package is not explained here.
 
+### Forced versions
+
+A transitive dependency whose fix is only in a major its parent does not accept yet is forced with `overrides` in `package.json`. CI and the release workflow fail on any advisory at high severity or above, so an unfixed one blocks every pull request and every release until it is forced or its parent catches up.
+
+Currently forced:
+
+- `tar` to 8. Every version up to 8.0.1 has advisories at high severity, and electron-builder 26 asks for `tar` 7. electron-builder calls `tar.create` and `tar.extract` with a `file` option only, which `tar` 8 still accepts. Remove the override once electron-builder depends on `tar` 8 (its 27 pre-releases already do).
+- `node-gyp` to 13, the first version written for `tar` 8. node-gyp 12, which `@electron/rebuild` asks for, pipes a stream into `tar.extract`, which `tar` 8 no longer supports. The app has no native modules, so node-gyp does not run in a build. Remove it together with the `tar` override.
+
+`src/__tests__/dependencyOverrides.test.js` gates this: it fails if an override is not explained here, or if the lockfile still holds a version of an overridden package from a major the override excludes.
+
 ## Keyboard input ownership
 
 Global keyboard shortcuts live in `useKeyboardShortcuts`. They must stand down when a focused surface owns keyboard input, or a shortcut fires while the user is typing. That decision lives in one place, `utils/inputOwnership.js`, not in the shortcut handler:
